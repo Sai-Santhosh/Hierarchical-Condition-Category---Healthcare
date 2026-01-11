@@ -1,0 +1,134 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cms-hcc"
+version = "1.0.0"
+authors = [
+    { name = "Sai Santhosh V C" },
+]
+description = "Production-grade CMS HCC Risk Adjustment Calculator for Healthcare Claims"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = [
+    "healthcare",
+    "hcc",
+    "risk-adjustment",
+    "cms",
+    "medicare",
+    "fhir",
+    "x12",
+    "claims",
+    "raf",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.10.3",
+    "typing-extensions>=4.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+spark = [
+    "pyspark>=3.4.0",
+    "pandas>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/saisanthoshvc/cms-hcc"
+Documentation = "https://github.com/saisanthoshvc/cms-hcc#readme"
+Repository = "https://github.com/saisanthoshvc/cms-hcc"
+Issues = "https://github.com/saisanthoshvc/cms-hcc/issues"
+
+[project.scripts]
+cms-hcc = "cms_hcc.cli:main"
+
+[tool.hatch.build]
+packages = ["src/cms_hcc"]
+include = [
+    "*.py",
+    "*.json",
+    "*.csv",
+    "*.txt",
+    "*.ndjson",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cms_hcc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source_pkgs = ["cms_hcc"]
+branch = true
+parallel = true
+omit = [
+    "src/cms_hcc/__about__.py",
+    "tests/*",
+]
+
+[tool.coverage.paths]
+cms_hcc = ["src/cms_hcc", "*/cms_hcc/src/cms_hcc"]
+tests = ["tests", "*/cms_hcc/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "no cov",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "pragma: no cover",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+    "B008",  # do not perform function calls in argument defaults
+]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

@@ -1,0 +1,15 @@
+# CMS-HCC Risk Adjustment Library
+# Core dependencies
+pydantic>=2.10.3
+typing-extensions>=4.6.0
+
+# Development dependencies (optional)
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
+# black>=23.0.0
+# ruff>=0.1.0
+# mypy>=1.0.0
+
+# PySpark/Databricks (optional)
+# pyspark>=3.4.0
+# pandas>=2.0.0
